@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e16">
+  <title>Alcaraz Mustache Under the Hood</title>
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="./logo.svg" alt="" width="51" height="44"><div><strong data-t="brand">Alcaraz Mustache</strong><small data-t="subtitle">Under the Hood</small></div></div>
+  <nav><button id="studio" class="active"><i data-i="cube"></i><span data-t="lab"></span></button><button id="compare"><i data-i="compare"></i><span data-t="compare"></span></button></nav>
+  <div class="tools"><div class="languages"><button id="en" lang="en">EN</button><button id="ru" lang="ru">RU</button></div><button id="help" data-i="help" data-a="help"></button></div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div class="title"><h1 id="title"></h1><span class="player"><span class="flag"></span><span data-t="carlos"></span></span></div>
+    <div class="actions">
+      <button class="outlined" id="video"><i data-i="film"></i><span data-t="video"></span></button>
+      <button class="outlined" id="library"><i data-i="grid"></i><span data-t="strokes"></span><i data-i="down"></i></button>
+    </div>
+  </div>
+  <div id="layout">
+    <section class="panel viewer" id="viewer">
+      <div id="stage">
+        <div id="scene"></div>
+        <div id="callout"><span id="point"></span><span id="leader"></span><button id="note"></button></div>
+        <div class="float top-left">
+          <button class="glass" id="camera" aria-expanded="false"><i data-i="cube"></i><span id="angle"></span><i data-i="down"></i></button>
+          <div class="menu" id="views" hidden></div>
+        </div>
+        <div class="float top-right">
+          <button class="glass square" id="expand" data-a="expand" data-i="expand"></button>
+          <div class="glass stacked">
+            <button id="in" data-i="plus" data-a="zoomIn"></button>
+            <button id="out" data-i="minus" data-a="zoomOut"></button>
+            <button id="reset" data-i="reset" data-a="reset"></button>
+          </div>
+        </div>
+        <div class="hint"><i data-i="drag"></i><span data-t="hint"></span></div>
+        <div class="float bottom-right">
+          <button class="glass" id="overlay" aria-expanded="false"><i data-i="layers"></i><span data-t="overlays"></span><i data-i="up"></i></button>
+          <div class="menu" id="layers" hidden></div>
+        </div>
+        <p id="no3d" hidden data-t="no3d"></p>
+      </div>
+      <div id="media" hidden></div>
+      <div class="transport">
+        <div id="track">
+          <div id="ticks"></div><div class="rail"><div id="progress"></div></div>
+          <div id="markers"></div><input id="seek" type="range" min="0" max="1000" step="1" value="550" data-a="seek">
+        </div>
+        <div class="controls">
+          <div class="time"><strong id="time"></strong><span>/</span><span id="duration"></span></div>
+          <div class="playback">
+            <button id="previous" data-i="prev" data-a="previous"></button>
+            <button id="play" data-a="play" data-i="play"></button>
+            <button id="next" data-i="next" data-a="next"></button>
+          </div>
+          <div class="rates">
+            <button id="loop" data-i="loop" data-a="loop" aria-pressed="true"></button>
+            <button id="speed" aria-expanded="false"><span>0.5×</span><i data-i="down"></i></button>
+            <div class="menu" id="speeds" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="panel" id="notes">
+      <div class="aside-title"><i data-i="phases"></i><h2 data-t="phases"></h2></div>
+      <div id="steps"></div>
+      <div class="tip"><div><i data-i="bulb"></i><strong data-t="cue"></strong></div><p id="cue"></p></div>
+    </aside>
+  </div>
+  <footer><span><i data-i="info"></i><span data-t="disclaimer"></span></span><button id="keys"><i data-i="keys"></i><span data-t="keys"></span></button></footer>
+</main>
+<dialog id="dialog"><div class="modal-head"><h2 id="dialog-title"></h2><button data-i="close" id="close" data-a="close"></button></div><div id="content"></div></dialog>
+</body>
+</html>
