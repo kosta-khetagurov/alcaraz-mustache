@@ -1,2 +1,9 @@
 .DS_Store
 node_modules/
+
+# Local practice footage and analysis exports
+/analysis/
+/docs/clips/*
+!/docs/clips/index.csv
+!/docs/clips/forehand-*.mp4
+!/docs/clips/backhand-*.mp4
